@@ -12,14 +12,9 @@ spec:
       rules:
         - alert: NodeFilesystemSpaceFillingUp
           annotations:
-            description:
-              Filesystem on {{ $labels.device }}, mounted on {{
-              $labels.mountpoint }}, at {{ $labels.instance }} has only {{
-              printf "%.2f" $value }}% available space left and is filling up.
+            description: Filesystem on {{ $labels.device }}, mounted on {{ $labels.mountpoint }}, at {{ $labels.instance }} has only {{ printf "%.2f" $value }}% available space left and is filling up.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodefilesystemspacefillingup
-            summary:
-              Filesystem is predicted to run out of space within the next 24
-              hours.
+            summary: Filesystem is predicted to run out of space within the next 24 hours.
           expr: |
             (
               node_filesystem_avail_bytes{job="node-exporter",fstype!="",mountpoint!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!="",mountpoint!=""} * 100 < 15
@@ -33,15 +28,9 @@ spec:
             severity: warning
         - alert: NodeFilesystemSpaceFillingUp
           annotations:
-            description:
-              Filesystem on {{ $labels.device }}, mounted on {{
-              $labels.mountpoint }}, at {{ $labels.instance }} has only {{
-              printf "%.2f" $value }}% available space left and is filling up
-              fast.
+            description: Filesystem on {{ $labels.device }}, mounted on {{ $labels.mountpoint }}, at {{ $labels.instance }} has only {{ printf "%.2f" $value }}% available space left and is filling up fast.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodefilesystemspacefillingup
-            summary:
-              Filesystem is predicted to run out of space within the next 4
-              hours.
+            summary: Filesystem is predicted to run out of space within the next 4 hours.
           expr: |
             (
               node_filesystem_avail_bytes{job="node-exporter",fstype!="",mountpoint!=""} / node_filesystem_size_bytes{job="node-exporter",fstype!="",mountpoint!=""} * 100 < 10
@@ -55,10 +44,7 @@ spec:
             severity: critical
         - alert: NodeFilesystemAlmostOutOfSpace
           annotations:
-            description:
-              Filesystem on {{ $labels.device }}, mounted on {{
-              $labels.mountpoint }}, at {{ $labels.instance }} has only {{
-              printf "%.2f" $value }}% available space left.
+            description: Filesystem on {{ $labels.device }}, mounted on {{ $labels.mountpoint }}, at {{ $labels.instance }} has only {{ printf "%.2f" $value }}% available space left.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodefilesystemalmostoutofspace
             summary: Filesystem has less than 5% space left.
           expr: |
@@ -72,10 +58,7 @@ spec:
             severity: warning
         - alert: NodeFilesystemAlmostOutOfSpace
           annotations:
-            description:
-              Filesystem on {{ $labels.device }}, mounted on {{
-              $labels.mountpoint }}, at {{ $labels.instance }} has only {{
-              printf "%.2f" $value }}% available space left.
+            description: Filesystem on {{ $labels.device }}, mounted on {{ $labels.mountpoint }}, at {{ $labels.instance }} has only {{ printf "%.2f" $value }}% available space left.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodefilesystemalmostoutofspace
             summary: Filesystem has less than 3% space left.
           expr: |
@@ -89,14 +72,9 @@ spec:
             severity: critical
         - alert: NodeFilesystemFilesFillingUp
           annotations:
-            description:
-              Filesystem on {{ $labels.device }}, mounted on {{
-              $labels.mountpoint }}, at {{ $labels.instance }} has only {{
-              printf "%.2f" $value }}% available inodes left and is filling up.
+            description: Filesystem on {{ $labels.device }}, mounted on {{ $labels.mountpoint }}, at {{ $labels.instance }} has only {{ printf "%.2f" $value }}% available inodes left and is filling up.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodefilesystemfilesfillingup
-            summary:
-              Filesystem is predicted to run out of inodes within the next 24
-              hours.
+            summary: Filesystem is predicted to run out of inodes within the next 24 hours.
           expr: |
             (
               node_filesystem_files_free{job="node-exporter",fstype!="",mountpoint!=""} / node_filesystem_files{job="node-exporter",fstype!="",mountpoint!=""} * 100 < 40
@@ -110,15 +88,9 @@ spec:
             severity: warning
         - alert: NodeFilesystemFilesFillingUp
           annotations:
-            description:
-              Filesystem on {{ $labels.device }}, mounted on {{
-              $labels.mountpoint }}, at {{ $labels.instance }} has only {{
-              printf "%.2f" $value }}% available inodes left and is filling up
-              fast.
+            description: Filesystem on {{ $labels.device }}, mounted on {{ $labels.mountpoint }}, at {{ $labels.instance }} has only {{ printf "%.2f" $value }}% available inodes left and is filling up fast.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodefilesystemfilesfillingup
-            summary:
-              Filesystem is predicted to run out of inodes within the next 4
-              hours.
+            summary: Filesystem is predicted to run out of inodes within the next 4 hours.
           expr: |
             (
               node_filesystem_files_free{job="node-exporter",fstype!="",mountpoint!=""} / node_filesystem_files{job="node-exporter",fstype!="",mountpoint!=""} * 100 < 20
@@ -132,10 +104,7 @@ spec:
             severity: critical
         - alert: NodeFilesystemAlmostOutOfFiles
           annotations:
-            description:
-              Filesystem on {{ $labels.device }}, mounted on {{
-              $labels.mountpoint }}, at {{ $labels.instance }} has only {{
-              printf "%.2f" $value }}% available inodes left.
+            description: Filesystem on {{ $labels.device }}, mounted on {{ $labels.mountpoint }}, at {{ $labels.instance }} has only {{ printf "%.2f" $value }}% available inodes left.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodefilesystemalmostoutoffiles
             summary: Filesystem has less than 5% inodes left.
           expr: |
@@ -149,10 +118,7 @@ spec:
             severity: warning
         - alert: NodeFilesystemAlmostOutOfFiles
           annotations:
-            description:
-              Filesystem on {{ $labels.device }}, mounted on {{
-              $labels.mountpoint }}, at {{ $labels.instance }} has only {{
-              printf "%.2f" $value }}% available inodes left.
+            description: Filesystem on {{ $labels.device }}, mounted on {{ $labels.mountpoint }}, at {{ $labels.instance }} has only {{ printf "%.2f" $value }}% available inodes left.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodefilesystemalmostoutoffiles
             summary: Filesystem has less than 3% inodes left.
           expr: |
@@ -166,10 +132,7 @@ spec:
             severity: critical
         - alert: NodeNetworkReceiveErrs
           annotations:
-            description:
-              '{{ $labels.instance }} interface {{ $labels.device }} has
-              encountered {{ printf "%.0f" $value }} receive errors in the last
-              two minutes.'
+            description: '{{ $labels.instance }} interface {{ $labels.device }} has encountered {{ printf "%.0f" $value }} receive errors in the last two minutes.'
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodenetworkreceiveerrs
             summary: Network interface is reporting many receive errors.
           expr: |
@@ -179,10 +142,7 @@ spec:
             severity: warning
         - alert: NodeNetworkTransmitErrs
           annotations:
-            description:
-              '{{ $labels.instance }} interface {{ $labels.device }} has
-              encountered {{ printf "%.0f" $value }} transmit errors in the last
-              two minutes.'
+            description: '{{ $labels.instance }} interface {{ $labels.device }} has encountered {{ printf "%.0f" $value }} transmit errors in the last two minutes.'
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodenetworktransmiterrs
             summary: Network interface is reporting many transmit errors.
           expr: |
@@ -192,9 +152,7 @@ spec:
             severity: warning
         - alert: NodeHighNumberConntrackEntriesUsed
           annotations:
-            description:
-              "{{ $labels.instance }} {{ $value | humanizePercentage }} of
-              conntrack entries are used."
+            description: "{{ $labels.instance }} {{ $value | humanizePercentage }} of conntrack entries are used."
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodehighnumberconntrackentriesused
             summary: Number of conntrack are getting close to the limit.
           expr: |
@@ -203,9 +161,7 @@ spec:
             severity: warning
         - alert: NodeTextFileCollectorScrapeError
           annotations:
-            description:
-              Node Exporter text file collector on {{ $labels.instance }} failed
-              to scrape.
+            description: Node Exporter text file collector on {{ $labels.instance }} failed to scrape.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodetextfilecollectorscrapeerror
             summary: Node Exporter text file collector failed to scrape.
           expr: |
@@ -214,9 +170,7 @@ spec:
             severity: warning
         - alert: NodeClockSkewDetected
           annotations:
-            description:
-              Clock at {{ $labels.instance }} is out of sync by more than 0.05s.
-              Ensure NTP is configured correctly on this host.
+            description: Clock at {{ $labels.instance }} is out of sync by more than 0.05s. Ensure NTP is configured correctly on this host.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodeclockskewdetected
             summary: Clock skew detected.
           expr: |
@@ -236,9 +190,7 @@ spec:
             severity: warning
         - alert: NodeClockNotSynchronising
           annotations:
-            description:
-              Clock at {{ $labels.instance }} is not synchronising. Ensure NTP
-              is configured on this host.
+            description: Clock at {{ $labels.instance }} is not synchronising. Ensure NTP is configured on this host.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodeclocknotsynchronising
             summary: Clock not synchronising.
           expr: |
@@ -250,10 +202,7 @@ spec:
             severity: warning
         - alert: NodeRAIDDegraded
           annotations:
-            description:
-              RAID array '{{ $labels.device }}' at {{ $labels.instance }} is in
-              degraded state due to one or more disks failures. Number of spare
-              drives is insufficient to fix issue automatically.
+            description: RAID array '{{ $labels.device }}' at {{ $labels.instance }} is in degraded state due to one or more disks failures. Number of spare drives is insufficient to fix issue automatically.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/noderaiddegraded
             summary: RAID Array is degraded.
           expr: |
@@ -263,10 +212,7 @@ spec:
             severity: critical
         - alert: NodeRAIDDiskFailure
           annotations:
-            description:
-              At least one device in RAID array at {{ $labels.instance }}
-              failed. Array '{{ $labels.device }}' needs attention and possibly
-              a disk swap.
+            description: At least one device in RAID array at {{ $labels.instance }} failed. Array '{{ $labels.device }}' needs attention and possibly a disk swap.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/noderaiddiskfailure
             summary: Failed device in RAID array.
           expr: |
@@ -275,9 +221,7 @@ spec:
             severity: warning
         - alert: NodeFileDescriptorLimit
           annotations:
-            description:
-              File descriptors limit at {{ $labels.instance }} is currently at
-              {{ printf "%.2f" $value }}%.
+            description: File descriptors limit at {{ $labels.instance }} is currently at {{ printf "%.2f" $value }}%.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodefiledescriptorlimit
             summary: Kernel is predicted to exhaust file descriptors limit soon.
           expr: |
@@ -289,9 +233,7 @@ spec:
             severity: warning
         - alert: NodeFileDescriptorLimit
           annotations:
-            description:
-              File descriptors limit at {{ $labels.instance }} is currently at
-              {{ printf "%.2f" $value }}%.
+            description: File descriptors limit at {{ $labels.instance }} is currently at {{ printf "%.2f" $value }}%.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodefiledescriptorlimit
             summary: Kernel is predicted to exhaust file descriptors limit soon.
           expr: |
@@ -362,9 +304,7 @@ spec:
             severity: warning
         - alert: NodeSystemdServiceFailed
           annotations:
-            description:
-              Systemd service {{ $labels.name }} has entered failed state at {{
-              $labels.instance }}
+            description: Systemd service {{ $labels.name }} has entered failed state at {{ $labels.instance }}
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodesystemdservicefailed
             summary: Systemd service has entered failed state.
           expr: |
@@ -374,10 +314,7 @@ spec:
             severity: warning
         - alert: NodeSystemdServiceCrashlooping
           annotations:
-            description:
-              Systemd service {{ $labels.name }} has being restarted too many
-              times at {{ $labels.instance }} for the last 15 minutes. Please
-              check if service is crash looping.
+            description: Systemd service {{ $labels.name }} has being restarted too many times at {{ $labels.instance }} for the last 15 minutes. Please check if service is crash looping.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodesystemdservicecrashlooping
             summary: Systemd service keeps restaring, possibly crash looping.
           expr: |
@@ -387,9 +324,7 @@ spec:
             severity: warning
         - alert: NodeBondingDegraded
           annotations:
-            description:
-              Bonding interface {{ $labels.master }} on {{ $labels.instance }}
-              is in degraded state due to one or more slave failures.
+            description: Bonding interface {{ $labels.master }} on {{ $labels.instance }} is in degraded state due to one or more slave failures.
             runbook_url: https://runbooks.prometheus-operator.dev/runbooks/node/nodebondingdegraded
             summary: Bonding interface is degraded.
           expr: |

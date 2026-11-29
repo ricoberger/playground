@@ -31,9 +31,7 @@ spec:
         - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
           value: cumulative
         - name: OTEL_RESOURCE_ATTRIBUTES
-          value:
-            "service.name=$(OTEL_SERVICE_NAME),service.namespace=opentelemetry-demo,service.version={{
-            .Chart.AppVersion }}"
+          value: "service.name=$(OTEL_SERVICE_NAME),service.namespace=opentelemetry-demo,service.version={{ .Chart.AppVersion }}"
 
     components:
       accounting:

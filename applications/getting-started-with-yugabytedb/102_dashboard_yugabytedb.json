@@ -65,11 +65,7 @@
       "cacheTimeout": null,
       "colorBackground": false,
       "colorValue": true,
-      "colors": [
-        "#d44a3a",
-        "rgba(237, 129, 40, 0.89)",
-        "#299c46"
-      ],
+      "colors": ["#d44a3a", "rgba(237, 129, 40, 0.89)", "#299c46"],
       "datasource": "$datasource",
       "description": "",
       "fieldConfig": {
@@ -182,11 +178,7 @@
       "cacheTimeout": null,
       "colorBackground": false,
       "colorValue": true,
-      "colors": [
-        "#d44a3a",
-        "rgba(237, 129, 40, 0.89)",
-        "#299c46"
-      ],
+      "colors": ["#d44a3a", "rgba(237, 129, 40, 0.89)", "#299c46"],
       "datasource": "$datasource",
       "fieldConfig": {
         "defaults": {
@@ -12713,13 +12705,7 @@
   "refresh": "1m",
   "schemaVersion": 25,
   "style": "dark",
-  "tags": [
-    "YugabyteDB",
-    "yugabytedb",
-    "ysql",
-    "ycql",
-    "yedis"
-  ],
+  "tags": ["YugabyteDB", "yugabytedb", "ysql", "ycql", "yedis"],
   "templating": {
     "list": [
       {

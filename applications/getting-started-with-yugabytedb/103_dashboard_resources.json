@@ -173,12 +173,7 @@
       "interval": "1m",
       "options": {
         "legend": {
-          "calcs": [
-            "min",
-            "mean",
-            "max",
-            "lastNotNull"
-          ],
+          "calcs": ["min", "mean", "max", "lastNotNull"],
           "displayMode": "table",
           "placement": "right",
           "showLegend": true
@@ -430,9 +425,7 @@
         "footer": {
           "countRows": false,
           "fields": "",
-          "reducer": [
-            "sum"
-          ],
+          "reducer": ["sum"],
           "show": false
         },
         "showHeader": true,
@@ -640,10 +633,7 @@
               {
                 "id": "custom.lineStyle",
                 "value": {
-                  "dash": [
-                    10,
-                    10
-                  ],
+                  "dash": [10, 10],
                   "fill": "dash"
                 }
               }
@@ -680,10 +670,7 @@
               {
                 "id": "custom.lineStyle",
                 "value": {
-                  "dash": [
-                    10,
-                    10
-                  ],
+                  "dash": [10, 10],
                   "fill": "dash"
                 }
               }
@@ -701,12 +688,7 @@
       "interval": "1m",
       "options": {
         "legend": {
-          "calcs": [
-            "min",
-            "mean",
-            "max",
-            "lastNotNull"
-          ],
+          "calcs": ["min", "mean", "max", "lastNotNull"],
           "displayMode": "table",
           "placement": "right",
           "showLegend": true,
@@ -1027,9 +1009,7 @@
         "footer": {
           "countRows": false,
           "fields": "",
-          "reducer": [
-            "sum"
-          ],
+          "reducer": ["sum"],
           "show": false
         },
         "showHeader": true,
@@ -1257,10 +1237,7 @@
           "interval": "1m",
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "right",
               "showLegend": true
@@ -1355,10 +1332,7 @@
           "interval": "1m",
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "right",
               "showLegend": true,
@@ -1469,10 +1443,7 @@
           "interval": "1m",
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "right",
               "showLegend": true,
@@ -1569,10 +1540,7 @@
           "interval": "1m",
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "right",
               "showLegend": true,
@@ -1683,10 +1651,7 @@
           "interval": "1m",
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "right",
               "showLegend": true,
@@ -1783,10 +1748,7 @@
           "interval": "1m",
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "right",
               "showLegend": true,
@@ -1898,9 +1860,7 @@
           "interval": "1m",
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull"
-              ],
+              "calcs": ["lastNotNull"],
               "displayMode": "table",
               "placement": "right",
               "showLegend": true,
@@ -2013,10 +1973,7 @@
           "interval": "1m",
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "right",
               "showLegend": true,
@@ -2143,10 +2100,7 @@
           "interval": "1m",
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "right",
               "showLegend": true,
@@ -2249,10 +2203,7 @@
           "interval": "1m",
           "options": {
             "legend": {
-              "calcs": [
-                "lastNotNull",
-                "max"
-              ],
+              "calcs": ["lastNotNull", "max"],
               "displayMode": "table",
               "placement": "right",
               "showLegend": true,
@@ -2523,9 +2474,7 @@
             "footer": {
               "countRows": false,
               "fields": "",
-              "reducer": [
-                "sum"
-              ],
+              "reducer": ["sum"],
               "show": false
             },
             "showHeader": true,
@@ -2659,9 +2608,7 @@
   "preload": false,
   "refresh": "1m",
   "schemaVersion": 40,
-  "tags": [
-    "kubernetes-mixin"
-  ],
+  "tags": ["kubernetes-mixin"],
   "templating": {
     "list": [
       {
@@ -2727,9 +2674,7 @@
         "allValue": ".*",
         "current": {
           "text": "All",
-          "value": [
-            "$__all"
-          ]
+          "value": ["$__all"]
         },
         "datasource": {
           "type": "prometheus",
@@ -2752,12 +2697,8 @@
       {
         "allValue": ".*",
         "current": {
-          "text": [
-            "All"
-          ],
-          "value": [
-            "$__all"
-          ]
+          "text": ["All"],
+          "value": ["$__all"]
         },
         "datasource": {
           "type": "prometheus",
